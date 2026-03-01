@@ -1,0 +1,194 @@
+/*
+ * Caveat Decoder — Etherscan-native styling
+ *
+ * Scoped to .cd-decoded-card to avoid leaking into native Etherscan elements.
+ * Uses Etherscan's exact Bootstrap classes for rows:
+ *   row: .row.mb-4
+ *   label: .col-md-3.text-dt.mb-2.mb-md-0
+ *   value: .col-md-9
+ * All custom classes prefixed with .cd- to avoid collisions.
+ */
+
+/* ── Value column extras (word-break for long hashes) ── */
+
+.cd-decoded-card .col-md-9 {
+  word-break: break-all;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.cd-decoded-card .col-md-3 {
+  flex-shrink: 0;
+  align-self: start;
+}
+
+/* ── Label link colours ── */
+
+.cd-decoded-card .col-md-3 a {
+  color: #066fd1;
+  text-decoration: none;
+}
+
+.cd-decoded-card .col-md-3 a:hover {
+  text-decoration: underline;
+}
+
+/* ── Badge boxes ── */
+/* Using Etherscan's exact Bootstrap classes inline:
+ * badge bg-secondary bg-opacity-10 border border-secondary border-opacity-25
+ * text-dark fw-medium text-start text-wrap py-1.5 px-2
+ * Wrapper: d-flex flex-wrap gap-2
+ * Label: text-muted
+ * No custom CSS needed — all styling comes from Bootstrap on the host page.
+ * Fallback styles below only apply if Bootstrap is missing (e.g. test page). */
+
+.cd-decoded-card .badge {
+  word-break: break-all;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+}
+
+.cd-decoded-card .badge.cd-badge-expanded {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+/* ── Truncated hex values (click to expand) ── */
+
+.cd-truncated-hex {
+  cursor: pointer;
+}
+
+
+/* ── Pipe-delimited values (used by execution rows) ── */
+
+.cd-pipe-item {
+  white-space: nowrap;
+}
+
+.cd-pipe-label {
+  color: #6c757d;
+}
+
+.cd-pipe {
+  color: #6c757d;
+  margin: 0 0.5rem;
+}
+
+.cd-decoded-card hr.cd-separator {
+  border: none !important;
+  border-top: 1px solid rgba(0, 0, 0, 0.1) !important;
+  opacity: 1 !important;
+  margin: 0.75rem 0 !important;
+  display: block !important;
+  height: 0 !important;
+  clear: both !important;
+}
+
+/* ── Calldata block (wraps below the pipe line) ── */
+
+.cd-calldata-block {
+  display: block;
+  margin-top: 0.25rem;
+  word-break: break-all;
+  white-space: normal;
+  font-family: "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+  /* font-size: inherited from page */
+  line-height: 1.5;
+}
+
+/* ── Field values (monospace for hashes/addresses) ── */
+
+.cd-field-value {
+  font-family: "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+  word-break: break-all;
+  /* font-size: inherited from page */
+}
+
+[data-bs-theme="dark"] .cd-field-value,
+[data-bs-theme="dim"] .cd-field-value {
+  color: #e0e0e0;
+}
+
+/* ── Unknown / raw terms ── */
+
+.cd-unknown-terms {
+  font-family: "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+  /* font-size: inherited from page */
+  color: #6c757d;
+  word-break: break-all;
+}
+
+/* Execution mode badge removed — now plain text */
+
+/* ── Execution calldata highlighting ── */
+
+.cd-execution-selector {
+  font-weight: 600;
+}
+
+.cd-execution-rest {
+  color: #6c757d;
+}
+
+/* ── Token icon in links ── */
+
+.cd-token-icon {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  vertical-align: middle;
+  margin-right: 3px;
+}
+
+.cd-token-link {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* ── Links ── */
+
+.cd-decoded-card .col-md-9 a {
+  color: #066fd1;
+  text-decoration: none;
+}
+
+.cd-decoded-card .col-md-9 a:hover {
+  text-decoration: underline;
+}
+
+/* ── Tooltip ── */
+/* Using Etherscan's native Bootstrap popover:
+ * <i class="far fa-question-circle me-1" data-bs-toggle="popover" ...>
+ * Styled entirely by Bootstrap + FontAwesome on the host page.
+ * No custom CSS needed. */
+
+/* ── Dark mode support ── */
+
+[data-bs-theme="dark"] .cd-pipe-label,
+[data-bs-theme="dark"] .cd-pipe {
+  color: #8b949e;
+}
+
+
+[data-bs-theme="dark"] .cd-decoded-card hr.cd-separator {
+  border-top-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Badge dark mode handled by Bootstrap theme */
+
+[data-bs-theme="dim"] .cd-pipe-label,
+[data-bs-theme="dim"] .cd-pipe {
+  color: #8b949e;
+}
+
+
+[data-bs-theme="dim"] .cd-decoded-card hr.cd-separator {
+  border-top-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Badge dim mode handled by Bootstrap theme */
+
+/* ── Responsive: handled by Bootstrap col-md-* classes ── */

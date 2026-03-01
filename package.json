@@ -1,0 +1,24 @@
+{
+  "name": "delegation-decoder",
+  "version": "0.1.0",
+  "description": "Chrome extension that decodes redeemDelegations transactions in Etherscan block explorers",
+  "private": true,
+  "scripts": {
+    "build": "webpack --mode production",
+    "dev": "webpack --mode development --watch",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "copy-webpack-plugin": "^12.0.2",
+    "ts-loader": "^9.5.1",
+    "typescript": "^5.7.3",
+    "webpack": "^5.98.0",
+    "webpack-cli": "^6.0.1"
+  },
+  "dependencies": {
+    "@metamask/abi-utils": "^3.0.0",
+    "@metamask/delegation-core": "^0.3.0",
+    "@metamask/delegation-deployments": "^0.16.0",
+    "@metamask/utils": "^11.10.0"
+  }
+}

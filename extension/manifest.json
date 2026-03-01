@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "Delegation Decoder",
+  "version": "0.1.0",
+  "description": "Decodes redeemDelegations transactions in Etherscan block explorers.",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://etherscan.io/tx/*",
+        "https://sepolia.etherscan.io/tx/*",
+        "https://basescan.org/tx/*",
+        "https://sepolia.basescan.org/tx/*",
+        "https://polygonscan.com/tx/*",
+        "https://amoy.polygonscan.com/tx/*",
+        "https://lineascan.build/tx/*",
+        "https://sepolia.lineascan.build/tx/*",
+        "https://optimistic.etherscan.io/tx/*",
+        "https://sepolia-optimism.etherscan.io/tx/*",
+        "https://arbiscan.io/tx/*",
+        "https://sepolia.arbiscan.io/tx/*",
+        "https://bscscan.com/tx/*",
+        "https://testnet.bscscan.com/tx/*"
+      ],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle",
+      "world": "MAIN"
+    }
+  ],
+  "permissions": [],
+  "icons": {
+    "128": "resources/icon.png"
+  }
+}
