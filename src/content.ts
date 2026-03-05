@@ -30,24 +30,7 @@ async function injectDecodedCaveats(): Promise<void> {
   if (!rawHex) return;
 
   const cleanHex = rawHex.startsWith("0x") ? rawHex : "0x" + rawHex;
-
-  if (
-    !cleanHex
-      .slice(2, 10)
-      .toLowerCase()
-      .startsWith(REDEEM_DELEGATIONS_SELECTOR)
-  ) {
-    return;
-  }
-
-  let parsed;
-
-  try {
-    parsed = parseRedeemDelegations(cleanHex);
-  } catch (e) {
-    console.error("[Caveat Decoder] Parse error:", e);
-    return;
-  }
+  const parsed = findAndParseRedeemDelegations(cleanHex);
 
   if (!parsed || parsed.delegations.length === 0) return;
 
@@ -109,6 +92,39 @@ function collectAllCalldata(parsed: DecodedRedeemDelegations): string[] {
   }
 
   return calldataValues;
+}
+
+function findAndParseRedeemDelegations(hex: string): DecodedRedeemDelegations | null {
+  const stripped = hex.startsWith("0x") ? hex.slice(2) : hex;
+  const lower = stripped.toLowerCase();
+
+  if (lower.startsWith(REDEEM_DELEGATIONS_SELECTOR)) {
+    try {
+      return parseRedeemDelegations("0x" + stripped);
+    } catch (e) {
+      console.error("[Delegation Decoder] Parse error:", e);
+      return null;
+    }
+  }
+
+  let searchFrom = 0;
+
+  while (true) {
+    const idx = lower.indexOf(REDEEM_DELEGATIONS_SELECTOR, searchFrom);
+    if (idx === -1) return null;
+
+    try {
+      const result = parseRedeemDelegations("0x" + stripped.slice(idx));
+
+      if (result && result.delegations.length > 0) {
+        return result;
+      }
+    } catch {
+      // Not a valid redeemDelegations at this offset — keep scanning
+    }
+
+    searchFrom = idx + 1;
+  }
 }
 
 function isCalldata(value: string): boolean {
